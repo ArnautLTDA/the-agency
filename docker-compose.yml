@@ -454,40 +454,6 @@ services:
       timeout: 3s
       retries: 3
 
-  # =========================================================================
-  # Camada 3: Orquestrador Core (engine-core)
-  # =========================================================================
-  engine-core:
-    build:
-      context: .
-      dockerfile: services/engine/Dockerfile
-    container_name: agency-engine-core
-    restart: unless-stopped
-    ports:
-      - "8000:8000"
-    environment:
-      - ENGINE_PORT=8000
-      - RABBITMQ_URL=amqp://${RABBITMQ_USER:-agency}:${RABBITMQ_PASS:-agency123}@rabbitmq:5672/
-      - AGENCY_SECRET_KEY=${AGENCY_SECRET_KEY:-dev-agency-secret-key-12345}
-    volumes:
-      - ./services/engine/pipeline.db:/app/pipeline.db
-    networks:
-      - agency-network
-    depends_on:
-      rabbitmq:
-        condition: service_healthy
-      whatsapp-gateway:
-        condition: service_healthy
-      payment-gateway:
-        condition: service_healthy
-      guardrail-gateway:
-        condition: service_healthy
-    healthcheck:
-      test: ["CMD-SHELL", "wget -q --spider http://127.0.0.1:8000/health || exit 1"]
-      interval: 10s
-      timeout: 3s
-      retries: 3
-
 volumes:
   rabbitmq_data:
   qdrant_data:

@@ -63,9 +63,6 @@ run_test "browser-gateway (:3014)" "services/browser" ".venv/bin/pytest"
 # 12. security-audit-gateway (:3015)
 run_test "security-audit-gateway (:3015)" "services/security" ".venv/bin/pytest"
 
-# 13. engine-core (:8000)
-run_test "engine-core (:8000)" "services/engine" ".venv/bin/pytest --ignore=tests/test_e2e_runner.py"
-
 echo ""
 echo "================================================================="
 echo "                RESUMO CONSOLIDADO DE TESTES                     "
@@ -81,8 +78,7 @@ for svc in "agency-common" \
            "deploy-cloud-gateway (:3012)" \
            "knowledge-memory-gateway (:3013)" \
            "browser-gateway (:3014)" \
-           "security-audit-gateway (:3015)" \
-           "engine-core (:8000)"; do
+           "security-audit-gateway (:3015)"; do
     printf "%-38s : %s\n" "$svc" "${RESULTS[$svc]}"
 done
 echo "================================================================="
