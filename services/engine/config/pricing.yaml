@@ -1,0 +1,12 @@
+# Tabela de Precificacao Simples do MVP (substitui CRO dinamico da V2)
+currency: BRL
+
+autonomous_spending_limit_brl: 0.00  # Toda despesa/deploy exige aprovacao de Joao via Telegram
+
+packages:
+  landing_page:
+    setup_base_brl: 1500.00
+    signal_percent: 0.50
+    delivery_percent: 0.50
+    mrr_support_brl: 250.00
+    max_discount_percent: 0.10
